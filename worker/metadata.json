@@ -1,7 +1,6 @@
 {
   "main_module": "worker.mjs",
   "compatibility_date": "2026-12-04",
-  "usage_model": "standard",
   "bindings": [
     { "type": "kv_namespace", "name": "CONFIG", "namespace_id": "117f7cb8e7fa4249abe840ba92867437" },
     { "type": "ratelimit", "name": "LOGIN_LIMITER", "namespace_id": "1483115721", "simple": { "limit": 5, "period": 60 } }

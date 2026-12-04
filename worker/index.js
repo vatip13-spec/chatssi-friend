@@ -41,7 +41,8 @@ async function github(token,path,options={}){
   if(r.status===204)return null;if(binary)return r;if(raw)return limitedBody(r,1100000);return r.json();
 }
 async function snapshot(token){const ref=await github(token,`/git/ref/heads/${BRANCH}`);const revision=ref.object.sha;const commit=await github(token,`/git/commits/${revision}`);const text=await github(token,`/contents/${CATALOG_PATH}?ref=${revision}`,{raw:true});return{revision,tree:commit.tree.sha,catalog:JSON.parse(text)};}
-async function connect(request,env){const body=await jsonBody(request);check(typeof body.token==='string'&&body.token.length>=20&&body.token.length<=255,'저장소 전용 토큰을 입력해 주세요.');const info=await github(body.token,'');check(info.full_name===REPO&&info.permissions?.push===true,'chatssi-friend 저장소의 읽기·쓰기 권한을 확인해 주세요.');await snapshot(body.token);await env.CONFIG.put('github-token',await encryptToken(body.token,env));return response({connected:true});}
+async function connect(request,env){const body=await jsonBody(request);check(typeof body.token==='string'&&body.token.length>=20&&body.token.length<=255,'저장소 전용 토큰을 입력해 주세요.');const info=await github(body.token,'');check(info.full_name===REPO&&info.permissions?.push===true,'chatssi-friend 저장소의 읽기·쓰기 권한을 확인해 주세요.');const current=await snapshot(body.token);await env.CONFIG.put('github-token',await encryptToken(body.token,env));return response({connected:true,catalog:current.catalog,revision:current.revision});}
+async function publicSnapshot(){const r=await fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${CATALOG_PATH}`,{headers:{'User-Agent':'chatssi-friend-admin'},cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok){await r.body?.cancel();throw new HttpError(502,'목록을 불러오지 못했습니다. 잠시 후 다시 불러오기를 눌러 주세요.');}return{revision:null,catalog:JSON.parse(await limitedBody(r,1100000))};}
 async function publish(request,env){
   const token=await githubToken(env);if(!token)throw new HttpError(422,'연결 및 설정에서 GitHub 토큰을 먼저 연결해 주세요.');
   const input=await jsonBody(request,6000000);check(typeof input.revision==='string'&&/^[a-f0-9]{40}$/.test(input.revision),'게시 기준 버전이 없습니다. 최신 내용을 다시 불러와 주세요.');
@@ -87,7 +88,7 @@ export default {async fetch(request,env){
     if(url.pathname.startsWith('/api/image/')&&request.method==='GET'){const path=url.pathname.slice('/api/image/'.length);check(IMAGE_PATH.test(path),'잘못된 이미지 경로입니다.');const r=await github(await githubToken(env),`/contents/docs/${path}?ref=${BRANCH}`,{binary:true});return new Response(r.body,{headers:{...securityHeaders,'Content-Type':'image/webp'}});}
     if(url.pathname==='/api/logout'&&request.method==='POST')return response({ok:true},200,{'Set-Cookie':`${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`});
     if(url.pathname==='/api/connection'&&request.method==='POST')return await connect(request,env);
-    if(url.pathname==='/api/catalog'&&request.method==='GET'){const token=await githubToken(env);const current=await snapshot(token);return response({...current,tree:undefined,connected:!!token});}
+    if(url.pathname==='/api/catalog'&&request.method==='GET'){const token=await githubToken(env);const current=token?await snapshot(token):await publicSnapshot();return response({...current,tree:undefined,connected:!!token});}
     if(url.pathname==='/api/publish'&&request.method==='POST')return await publish(request,env);
     return response({error:'페이지를 찾을 수 없습니다.'},404);
   }catch(error){
