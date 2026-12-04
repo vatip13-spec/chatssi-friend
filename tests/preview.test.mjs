@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {makeLorebook,lorebookFilename} from '../preview/shared.js';
+import {makeLorebook as publicLorebook} from '../docs/lorebook.js';
 
 test('preview lorebook uses only selected personas with requested activation and recursion settings',()=>{
   const all=[{name:'Mira',sheet:'  Original\r\n{{user}} <tag>원문</tag>  ',keywords:['MIRA','미라','별칭']},{name:'Hidden',sheet:'not selected',keywords:[]},{name:'서진',sheet:'Second',keywords:[]}];
@@ -17,4 +18,8 @@ test('preview lorebook uses only selected personas with requested activation and
 test('preview exporter rejects empty selections and empty originals and supports safe filenames',()=>{
   assert.throws(()=>makeLorebook([]));assert.throws(()=>makeLorebook([{name:'Name',sheet:' '}]))
   assert.equal(lorebookFilename('모음.json'),'모음.json');assert.equal(lorebookFilename('CON'),'_CON.json');
+});
+test('GitHub public page and protected preview export identical lorebooks',()=>{
+  const selected=[{name:'수정한 전체 이름',keywords:['별칭','Alias'],sheet:'Original\n{{user}}'}];
+  assert.deepEqual(publicLorebook(selected,'책'),makeLorebook(selected,'책'));
 });

@@ -1,8 +1,9 @@
-import {escapeHtml as esc, IMAGE_PATH, makeLorebook} from './shared.js';
+import {escapeHtml as esc, IMAGE_PATH, makeLorebook, lorebookFilename} from './lorebook.js';
 const $ = id => document.getElementById(id);
 let catalog = {worlds:[],characters:[],personas:[]};
 let world = '', character = '', active = null, timer, previousFocus;
-const expanded = new Set(), cart = new Set();
+const expanded = new Set(), cart = new Set(), cartEdits = new Map();
+let lorebookName='나의 페르소나 모음';
 const worldName = id => catalog.worlds.find(w => w.id === id)?.name || '';
 const characterName = id => catalog.characters.find(c => c.id === id)?.name || '';
 const photo = p => p.image && IMAGE_PATH.test(p.image)
@@ -34,7 +35,7 @@ function render() {
   $('grid').innerHTML = list.map(p=>`<article>${action(`${photo(p)}<span class="tag">${esc(worldName(p.worldId))}</span>`,`data-detail="${esc(p.id)}" aria-label="${esc(p.name)} 상세 보기"`,'photo')}<div class="info"><h3>${action(esc(p.name),`data-detail="${esc(p.id)}"`,'namebutton')}</h3><div class="meta"><span class="muted">${esc(p.description || characterName(p.characterId))}</span></div><span class="release-status ${p.released===false?'':'open'}">${p.released===false?'소개 공개':'전체 공개'}</span>${p.released===false?action('소개 보기',`data-detail="${esc(p.id)}"`,'cardbag'):action(cart.has(p.id)?'✓ 담기 완료':'+ 장바구니 담기',`data-toggle="${esc(p.id)}" aria-pressed="${cart.has(p.id)}"`,`cardbag ${cart.has(p.id)?'chosen':''}`)}</div></article>`).join('') || `<div class="empty">${catalog.personas.length?'검색 결과가 없습니다.':'아직 등록된 페르소나가 없습니다.'}</div>`;
 }
 function notify(message) { $('toast').textContent=message; $('toast').hidden=false; $('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>{$('toast').hidden=true;$('toast').style.display='none';},2400); }
-function toggle(id) { if(cart.has(id)){cart.delete(id);notify('장바구니에서 뺐습니다.');}else{cart.add(id);notify('장바구니에 담았습니다.');}render(); if(active==='cart')openCart();else if(active)openDetail(active); }
+function toggle(id) { const p=catalog.personas.find(p=>p.id===id);if(!p||p.released===false)return;if(cart.has(id)){cart.delete(id);notify('장바구니에서 뺐습니다.');}else{cart.add(id);notify('장바구니에 담았습니다.');}render(); if(active==='cart')openCart();else if(active)openDetail(active); }
 function showModal() {
   if (!$('overlay').classList.contains('open')) previousFocus=document.activeElement;
   $('overlay').classList.add('open'); document.body.style.overflow='hidden'; $('closeModal').focus();
@@ -44,19 +45,24 @@ function openDetail(id) {
   const p=catalog.personas.find(p=>p.id===id); if(!p)return; active=id;
   $('content').innerHTML=`<div class="persona-profile"><div class="persona-photo">${photo(p)}</div><div class="persona-summary"><div class="eyebrow">${esc([worldName(p.worldId),characterName(p.characterId)].filter(Boolean).join(' / '))}</div><h2 id="modalTitle">${esc(p.name)}</h2><span class="release-status ${p.released===false?'':'open'}">${p.released===false?'소개 공개':'전체 공개'}</span><p class="persona-description">${esc(p.description)}</p>${p.released===false?'<div class="release-notice"><b>전체 공개를 준비하고 있어요.</b><br>지금은 간단한 소개만 보실 수 있습니다.</div>':''}</div></div>${p.released===false?'':`<section class="persona-intro"><h3>페르소나 소개</h3><div>${esc(p.introduction||'')}</div></section><div class="sheet-heading"><h3>페르소나 내용</h3><span class="muted">원문과 한국어 번역본을 각각 확인하세요.</span></div><div class="sheet-columns"><section class="sheet-panel"><div class="sheet-top"><h4>원문 <span>ORIGINAL</span></h4>${action('복사',`data-copy="${esc(p.id)}"`,'copy-sheet')}</div><div class="sheet-body">${esc(p.sheet||'')}</div></section><section class="sheet-panel"><div class="sheet-top"><h4>한국어 번역본 <span>KOREAN</span></h4>${p.translation?action('복사',`data-copy-translation="${esc(p.id)}"`,'copy-sheet'):''}</div><div class="sheet-body">${esc(p.translation||'아직 등록된 한국어 번역본이 없습니다.')}</div></section></div><div class="detail-actions">${action(cart.has(id)?'장바구니에서 빼기':'장바구니 담기',`data-toggle="${esc(p.id)}"`,'black')}</div>`}`;showModal();
 }
+function cartPersona(p){const edit=cartEdits.get(p.id);return edit?{...p,name:edit.name.trim(),keywords:edit.keywords.split(/[,，\r\n]+/).map(k=>k.trim()).filter(Boolean)}:p;}
+function selectedForExport(){return[...cart].map(id=>catalog.personas.find(p=>p.id===id&&p.released!==false)).filter(Boolean).map(cartPersona);}
 function openCart() {
-  active='cart'; const list=[...cart].map(id=>catalog.personas.find(p=>p.id===id)).filter(Boolean);
-  $('content').innerHTML=`<h2 id="modalTitle">장바구니 (${list.length})</h2>${list.map(p=>`<div class="cartrow">${photo(p)}<div><b>${esc(p.name)}</b><div class="muted">${esc(worldName(p.worldId))} · ${esc(characterName(p.characterId))}</div></div>${action('삭제 ×',`data-toggle="${esc(p.id)}"`,'remove')}</div>`).join('')||'<p class="empty">아직 담은 페르소나가 없습니다.</p>'}<label for="filename">로어북 이름</label><input id="filename" placeholder="로어북 이름" value="My NPC Collection"><button class="black" id="download" ${list.length?'':'disabled'}>로어북 JSON 내려받기</button><p class="muted download-note">선택한 페르소나의 시트가 각각 하나의 항목으로 저장됩니다. 실리태번의 로어북에서 가져오세요.</p>`;showModal();
+  active='cart';const list=[...cart].map(id=>catalog.personas.find(p=>p.id===id&&p.released!==false)).filter(Boolean);
+  $('content').innerHTML=`<h2 id="modalTitle">장바구니 (${list.length})</h2><p class="muted">전체 이름과 키워드를 수정할 수 있습니다. 수정한 값은 내려받을 로어북에만 적용되며 등록된 원문은 유지됩니다. 전체 이름은 기본 키워드에 자동으로 포함됩니다.</p>${list.map(p=>{const edit=cartEdits.get(p.id)||{name:p.name,keywords:(p.keywords||[]).join(', ')};return `<div class="cartrow cart-editor">${photo(p)}<div class="cart-fields"><div class="muted">${esc(worldName(p.worldId))} · ${esc(characterName(p.characterId))}</div><label for="cart-name-${esc(p.id)}">페르소나 전체 이름</label><input id="cart-name-${esc(p.id)}" data-cart-name="${esc(p.id)}" value="${esc(edit.name)}" maxlength="200" autocomplete="off"><label for="cart-keys-${esc(p.id)}">키워드</label><textarea id="cart-keys-${esc(p.id)}" data-cart-keywords="${esc(p.id)}" rows="2" maxlength="10000" placeholder="쉼표 또는 줄바꿈으로 구분">${esc(edit.keywords)}</textarea></div>${action('삭제 ×',`data-toggle="${esc(p.id)}"`,'remove')}</div>`;}).join('')||'<p class="empty">아직 담은 페르소나가 없습니다.</p>'}<label for="filename">로어북 이름</label><input id="filename" placeholder="로어북 이름" value="${esc(lorebookName)}"><button class="black" id="download" ${list.length?'':'disabled'}>로어북 JSON 내려받기</button><p class="muted download-note">캐릭터 정의 전 · 초록불 · 대소문자 구분 아니오 · Whole word 아니오 · 재귀 활성화/추가 재귀 금지</p>`;showModal();
 }
+document.addEventListener('input',e=>{const target=e.target;if(target.id==='filename'){lorebookName=target.value;return;}const id=target.dataset?.cartName||target.dataset?.cartKeywords;if(!id)return;const p=catalog.personas.find(p=>p.id===id);if(!p)return;const edit=cartEdits.get(id)||{name:p.name,keywords:(p.keywords||[]).join(', ')};if(target.dataset.cartName)edit.name=target.value;else edit.keywords=target.value;cartEdits.set(id,edit);});
 async function copySheet(id,translation=false) {
-  const p=catalog.personas.find(p=>p.id===id); if(!p)return;
+  const p=catalog.personas.find(p=>p.id===id); if(!p||p.released===false)return;
   try { await navigator.clipboard.writeText(translation?p.translation:p.sheet);notify('시트를 복사했습니다.'); }
   catch {const textarea=document.createElement('textarea');textarea.value=translation?p.translation:p.sheet;document.body.append(textarea);textarea.select();let ok=false;try{ok=document.execCommand('copy');}catch{}textarea.remove();notify(ok?'시트를 복사했습니다.':'시트 본문을 직접 복사해 주세요.');}
 }
 function download() {
-  const list=[...cart].map(id=>catalog.personas.find(p=>p.id===id)).filter(Boolean); if(!list.length)return;
-  const url=URL.createObjectURL(new Blob([JSON.stringify(makeLorebook(list),null,2)],{type:'application/json'}));
-  const a=document.createElement('a');a.href=url;a.download=($('filename').value.trim().replace(/[<>:"/\\|?*\x00-\x1f]/g,'_')||'My NPC Collection')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const list=selectedForExport();if(!list.length)return;
+  try{const name=$('filename').value.trim()||'나의 페르소나 모음';const book=makeLorebook(list,name);
+    const url=URL.createObjectURL(new Blob([JSON.stringify(book,null,2)+'\n'],{type:'application/json;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download=lorebookFilename(name);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);notify(list.length+'개 항목의 로어북을 만들었습니다.');
+  }catch(error){notify(error.message);}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-world'))choose(b.dataset.world,b.dataset.character);
@@ -65,6 +71,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 });
 $('search').addEventListener('input',render);$('sort').addEventListener('change',render);$('openCart').addEventListener('click',openCart);$('closeModal').addEventListener('click',closeModal);
 $('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeModal();});
-document.addEventListener('keydown',e=>{if(!$('overlay').classList.contains('open'))return;if(e.key==='Escape')closeModal();if(e.key==='Tab'){const nodes=[...$('overlay').querySelectorAll('button:not(:disabled),input,[tabindex="0"]')];const first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+document.addEventListener('keydown',e=>{if(!$('overlay').classList.contains('open'))return;if(e.key==='Escape')closeModal();if(e.key==='Tab'){const nodes=[...$('overlay').querySelectorAll('button:not(:disabled),input,textarea,[tabindex="0"]')];const first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+$('selectAll').addEventListener('click',()=>{catalog.personas.filter(p=>p.released!==false).forEach(p=>cart.add(p.id));render();notify('공개된 페르소나를 모두 담았습니다.');});
 async function load(){try{const response=await fetch('./data/catalog.json',{cache:'no-store'});if(!response.ok)throw new Error();catalog=await response.json();if(!Array.isArray(catalog.personas)||!Array.isArray(catalog.worlds)||!Array.isArray(catalog.characters))throw new Error();render();}catch{$('grid').innerHTML='<div class="empty">목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</div>';}}
 void load();

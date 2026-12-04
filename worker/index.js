@@ -54,6 +54,9 @@ async function publish(request,env){
     ? {...input.catalog,personas:input.catalog.personas.map(p=>({...p,released:true}))}
     : input.catalog;
   const catalog=cleanCatalog(candidate,previous);
+  const previousById=new Map(previous.personas.map(p=>[p.id,p]));
+  const newlyReleased=catalog.personas.some(p=>p.released&&(!previousById.has(p.id)||previousById.get(p.id).released===false));
+  if(input.releaseAll===true||newlyReleased)check(input.releaseConfirmation?.contents===true&&input.releaseConfirmation?.publicAccess===true,'전체공개하려면 두 확인 항목을 모두 선택해 주세요.');
   const privateKey=crypto.randomUUID();
   const publicCatalog={...catalog,privateKey,personas:catalog.personas.map(({tokens,...p})=>p.released?p:(({sheet,translation,introduction,keywords,...visible})=>visible)(p))};
   const oldImages=new Set(before.catalog.personas.map(p=>p.image).filter(Boolean));const usedImages=new Set(catalog.personas.map(p=>p.image).filter(Boolean));const uploaded=new Set();const validated=[];

@@ -35,7 +35,7 @@ test('bulk release publishes every world and keeps token counts in the private c
   env.GITHUB_TOKEN='test-token';globalThis.fetch=mock.fetch;
   try{
     const catalog={...initial,worlds:[...initial.worlds,{id:'world-2',name:'다른 세계관'}],personas:[0,1,2].map(i=>({id:'p'+i,name:'페르소나 '+i,worldId:i===2?'world-2':'world-1',characterId:null,description:'소개 '+i,sheet:'ORIGINAL '+i,translation:'TRANSLATION '+i,introduction:'INTRO '+i,released:i===1,keywords:['KEY '+i],tokens:1000+i,image:null}))};
-    const r=await request(env,'/api/publish',{revision,catalog,images:[],releaseAll:true},session);
+    const r=await request(env,'/api/publish',{revision,catalog,images:[],releaseAll:true,releaseConfirmation:{contents:true,publicAccess:true}},session);
     assert.equal(r.status,200);
     const result=await r.json();assert.ok(result.catalog.personas.every(p=>p.released));
     const publicData=JSON.parse(mock.calls.find(c=>c.path.endsWith('/git/blobs')).body.content);
@@ -78,4 +78,16 @@ test('preview fails closed when private catalog contents are unavailable',async(
   const env=environment(),session=await login(env),original=globalThis.fetch;
   globalThis.fetch=async()=>Response.json({...initial,privateKey:'missing-private-data'});
   try{const r=await request(env,'/api/preview/catalog',undefined,session);assert.equal(r.status,503);assert.equal((await r.json()).catalog,undefined);}finally{globalThis.fetch=original;}
+});
+
+test('server refuses release without both confirmations, including ordinary publish requests',async()=>{
+  const env=environment(),session=await login(env),original=globalThis.fetch,mock=mockGithub();env.GITHUB_TOKEN='test-token';globalThis.fetch=mock.fetch;
+  const catalog={...initial,personas:[{id:'new-persona',name:'Name',worldId:'world-1',characterId:null,description:'',sheet:'PRIVATE SHEET',keywords:[],tokens:null,image:null,released:true}]};
+  try{
+    for(const releaseAll of [true,false])for(const releaseConfirmation of [undefined,{contents:true},{publicAccess:true},{contents:true,publicAccess:false}]){
+      const r=await request(env,'/api/publish',{revision,catalog,images:[],releaseAll,releaseConfirmation},session);
+      assert.equal(r.status,400);assert.match((await r.json()).error,/두 확인 항목/);
+    }
+    assert.ok(mock.calls.every(c=>c.method==='GET'));
+  }finally{globalThis.fetch=original;}
 });
