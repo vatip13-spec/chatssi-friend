@@ -25,11 +25,11 @@ function render() {
     + catalog.worlds.map(w => `<div class="worldgroup"><div class="worldrow">${chooseButton(w.id,'',`${esc(w.name)} <span>${countWorld(w.id)}</span>`,`category ${world===w.id&&!character?'active':''}`)}${action(expanded.has(w.id)?'−':'+',`data-expand="${esc(w.id)}" aria-label="${esc(w.name)} 소분류 열기 또는 닫기" aria-expanded="${expanded.has(w.id)}"`,'expand')}</div>${expanded.has(w.id)?`<div class="subcats">${catalog.characters.filter(c=>c.worldId===w.id).map(c=>chooseButton(w.id,c.id,`${esc(c.name)} <span>${catalog.personas.filter(p=>p.characterId===c.id).length}</span>`,`category ${character===c.id?'active':''}`)).join('')}</div>`:''}</div>`).join('');
   const mx = $('mobileWorld').scrollLeft, cx = $('mobileCharacter').scrollLeft;
   $('mobileWorld').innerHTML = [{id:'',name:'전체'},...catalog.worlds].map(w=>chooseButton(w.id,'',`${esc(w.name)} <span>${countWorld(w.id)}</span>`,world===w.id?'active':'')).join('');
-  $('mobileCharacter').innerHTML = chooseButton(world,'','전체 캐릭터',!character?'active':'') + catalog.characters.filter(c=>!world || c.worldId===world).map(c=>chooseButton(c.worldId,c.id,esc(c.name),character===c.id?'active':'')).join('');
+  $('mobileCharacter').innerHTML = chooseButton(world,'','전체 소분류',!character?'active':'') + catalog.characters.filter(c=>!world || c.worldId===world).map(c=>chooseButton(c.worldId,c.id,esc(c.name),character===c.id?'active':'')).join('');
   $('mobileWorld').scrollLeft=mx; $('mobileCharacter').scrollLeft=cx;
   $('heading').textContent = characterName(character) || worldName(world) || '전체 페르소나';
   $('breadcrumb').textContent=['전체',worldName(world),characterName(character)].filter(Boolean).join(' / ');
-  $('selectionLabel').textContent = character ? `${characterName(character)}의 페르소나`:'페르소나 목록';
+  $('selectionLabel').textContent = '페르소나 목록';
   $('result').textContent=`${list.length}명`; $('count').textContent=cart.size;
   $('grid').innerHTML = list.map(p=>`<article>${action(`${photo(p)}<span class="tag">${esc(worldName(p.worldId))}</span>`,`data-detail="${esc(p.id)}" aria-label="${esc(p.name)} 상세 보기"`,'photo')}<div class="info"><h3>${action(esc(p.name),`data-detail="${esc(p.id)}"`,'namebutton')}</h3><div class="meta"><span class="muted">${esc(p.description || characterName(p.characterId))}</span></div><span class="release-status ${p.released===false?'':'open'}">${p.released===false?'소개 공개':'전체 공개'}</span>${p.released===false?action('소개 보기',`data-detail="${esc(p.id)}"`,'cardbag'):action(cart.has(p.id)?'✓ 담기 완료':'+ 장바구니 담기',`data-toggle="${esc(p.id)}" aria-pressed="${cart.has(p.id)}"`,`cardbag ${cart.has(p.id)?'chosen':''}`)}</div></article>`).join('') || `<div class="empty">${catalog.personas.length?'검색 결과가 없습니다.':'아직 등록된 페르소나가 없습니다.'}</div>`;
 }

@@ -8,15 +8,15 @@ function unique(items,label,key=x=>x.id){const keys=items.map(key);check(new Set
 export function cleanCatalog(input,previous,now=new Date().toISOString()){
   check(input&&input.version===1,'지원하지 않는 데이터 형식입니다.');
   check(Array.isArray(input.worlds)&&input.worlds.length<=100,'세계관은 100개까지 등록할 수 있습니다.');
-  check(Array.isArray(input.characters)&&input.characters.length<=1000,'캐릭터는 1,000개까지 등록할 수 있습니다.');
+  check(Array.isArray(input.characters)&&input.characters.length<=1000,'소분류는 1,000개까지 등록할 수 있습니다.');
   check(Array.isArray(input.personas)&&input.personas.length<=2000,'페르소나는 2,000개까지 등록할 수 있습니다.');
   const worlds=input.worlds.map(w=>({id:id(w.id,'세계관'),name:string(w.name,80,'세계관 이름')}));unique(worlds,'세계관');unique(worlds,'세계관 이름',w=>w.name);
   const worldIds=new Set(worlds.map(w=>w.id));
-  const characters=input.characters.map(c=>{check(worldIds.has(c.worldId),'캐릭터의 세계관을 확인해 주세요.');return{id:id(c.id,'캐릭터'),name:string(c.name,80,'캐릭터 이름'),worldId:c.worldId};});unique(characters,'캐릭터');unique(characters,'세계관 내 캐릭터 이름',c=>c.worldId+'\0'+c.name);
+  const characters=input.characters.map(c=>{check(worldIds.has(c.worldId),'소분류의 세계관을 확인해 주세요.');return{id:id(c.id,'소분류'),name:string(c.name,80,'소분류 이름'),worldId:c.worldId};});unique(characters,'소분류');unique(characters,'세계관 내 소분류 이름',c=>c.worldId+'\0'+c.name);
   const charactersById=new Map(characters.map(c=>[c.id,c]));const old=new Map((previous?.personas||[]).map(p=>[p.id,p]));
   const personas=input.personas.map(p=>{
     check(worldIds.has(p.worldId),'페르소나의 세계관을 확인해 주세요.');
-    check(p.characterId===null||(charactersById.has(p.characterId)&&charactersById.get(p.characterId).worldId===p.worldId),'페르소나의 캐릭터 분류를 확인해 주세요.');
+    check(p.characterId===null||(charactersById.has(p.characterId)&&charactersById.get(p.characterId).worldId===p.worldId),'페르소나의 소분류를 확인해 주세요.');
     check(p.tokens===null||(Number.isInteger(p.tokens)&&p.tokens>=0&&p.tokens<=1000000),'토큰 수는 0~1,000,000 사이의 정수로 입력해 주세요.');
     check(p.image===null||(typeof p.image==='string'&&IMAGE_PATH.test(p.image)),'이미지 경로가 잘못되었습니다.');
     check(Array.isArray(p.keywords)&&p.keywords.length<=30,'로어북 키워드는 30개 이하로 입력해 주세요.');
