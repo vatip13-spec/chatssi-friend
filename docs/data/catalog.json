@@ -1,33 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T08:33:23.354Z",
+  "updatedAt": "2026-12-04T08:44:18.619Z",
   "worlds": [
     {
       "id": "world-1",
       "name": "현대세계관"
-    },
-    {
-      "id": "world-2",
-      "name": "헤일대"
-    },
-    {
-      "id": "world-3",
-      "name": "부두보이즈"
-    },
-    {
-      "id": "world-4",
-      "name": "마블"
-    },
-    {
-      "id": "world-5",
-      "name": "콜옵"
-    },
-    {
-      "id": "world-6",
-      "name": "기타"
     }
   ],
   "characters": [],
-  "personas": [],
-  "privateKey": "9750d23c-74df-4891-a3b6-a187ebe20e3d"
+  "personas": [
+    {
+      "released": false,
+      "id": "6915e9b0-2f5b-405d-af58-4044433087e5",
+      "name": "해리엇 윈슬로",
+      "worldId": "world-1",
+      "characterId": null,
+      "description": "해리엇 윈슬로는 마을에서 맛있는 빵을 만드는 제빵사입니다.",
+      "tokens": 398,
+      "image": "images/a3e4332a456182b4b42fdb6f9c7d6b51ae276c0800fc5d53e47a3d3136a15298.webp",
+      "createdAt": "2026-12-04T08:44:18.619Z",
+      "updatedAt": "2026-12-04T08:44:18.619Z"
+    }
+  ],
+  "privateKey": "3e4d9eb0-21d5-4b61-8d3b-cb13510c39fc"
 }
