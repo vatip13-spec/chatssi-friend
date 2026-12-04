@@ -29,3 +29,24 @@ test('conflicting revisions and failed uploads never update the public branch',a
 test('image references require actual uploads and HTML assets cannot execute inline code',async()=>{const env=environment(),session=await login(env),original=globalThis.fetch,mock=mockGithub();env.GITHUB_TOKEN='test-token';globalThis.fetch=mock.fetch;try{const catalog={...initial,personas:[{id:'p1',name:'persona',worldId:'world-1',characterId:null,description:'',sheet:'test',keywords:[],tokens:null,image:'images/'+'a'.repeat(64)+'.webp'}]};assert.equal((await request(env,'/api/publish',{revision,catalog,images:[]},session)).status,400);assert.equal(mock.calls.some(c=>c.method==='POST'),false);const html=await worker.fetch(new Request(origin),env);assert.equal(html.status,200);assert.match(html.headers.get('Content-Security-Policy'),/script-src 'self'/);assert.doesNotMatch(await html.text(),/onclick=|<script>(?!<)/);}finally{globalThis.fetch=original;}});
 
 test('intro-only publication keeps all private text out of GitHub payload',async()=>{const env=environment(),session=await login(env),original=globalThis.fetch,mock=mockGithub();env.GITHUB_TOKEN='test-token';globalThis.fetch=mock.fetch;try{const catalog={...initial,personas:[{id:'private1',name:'샘플',worldId:'world-1',characterId:null,description:'공개 소개',sheet:'PRIVATE ORIGINAL SECRET',translation:'PRIVATE TRANSLATION SECRET',introduction:'PRIVATE INTRO SECRET',released:false,keywords:['PRIVATE KEYWORD'],tokens:null,image:null}]};const result=await request(env,'/api/publish',{revision,catalog,images:[]},session);assert.equal(result.status,200);const writes=mock.calls.filter(c=>c.method!=='GET');const blob=writes.find(c=>c.path.endsWith('/git/blobs')).body.content;assert.ok(blob.includes('공개 소개'));assert.ok(!blob.includes('PRIVATE'));const data=JSON.parse(blob);assert.ok(data.privateKey);const privateData=await env.CONFIG.get('catalog:'+data.privateKey);assert.ok(privateData.includes('PRIVATE ORIGINAL SECRET'));}finally{globalThis.fetch=original;}});
+
+test('bulk release publishes every world and keeps token counts in the private catalog',async()=>{
+  const env=environment(),session=await login(env),original=globalThis.fetch,mock=mockGithub();
+  env.GITHUB_TOKEN='test-token';globalThis.fetch=mock.fetch;
+  try{
+    const catalog={...initial,worlds:[...initial.worlds,{id:'world-2',name:'다른 세계관'}],personas:[0,1,2].map(i=>({id:'p'+i,name:'페르소나 '+i,worldId:i===2?'world-2':'world-1',characterId:null,description:'소개 '+i,sheet:'ORIGINAL '+i,translation:'TRANSLATION '+i,introduction:'INTRO '+i,released:i===1,keywords:['KEY '+i],tokens:1000+i,image:null}))};
+    const r=await request(env,'/api/publish',{revision,catalog,images:[],releaseAll:true},session);
+    assert.equal(r.status,200);
+    const result=await r.json();assert.ok(result.catalog.personas.every(p=>p.released));
+    const publicData=JSON.parse(mock.calls.find(c=>c.path.endsWith('/git/blobs')).body.content);
+    assert.equal(publicData.personas.length,3);
+    for(const [i,p] of publicData.personas.entries()){
+      assert.equal(p.released,true);assert.equal(p.sheet,'ORIGINAL '+i);
+      assert.equal(p.translation,'TRANSLATION '+i);assert.equal(p.introduction,'INTRO '+i);
+      assert.equal(Object.hasOwn(p,'tokens'),false);
+    }
+    const privateData=JSON.parse(await env.CONFIG.get('catalog:'+publicData.privateKey));
+    assert.equal(privateData.personas[2].tokens,1002);
+    assert.equal(mock.calls.filter(c=>c.path.endsWith('/git/refs/heads/main')).length,1);
+  }finally{globalThis.fetch=original;}
+});

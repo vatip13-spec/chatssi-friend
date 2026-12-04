@@ -50,9 +50,12 @@ async function publish(request,env){
   check(Array.isArray(input.images)&&input.images.length<=8,'한 번에 새 이미지 8개까지 게시할 수 있습니다.');
   const before=await snapshot(token);if(before.revision!==input.revision)throw new HttpError(409,'다른 창 또는 GitHub에서 내용이 변경되었습니다. 현재 내용을 백업한 뒤 다시 불러와 주세요.');
   const previous=await privateCatalog(env,before.catalog);
-  const catalog=cleanCatalog(input.catalog,previous);
+  const candidate=input.releaseAll===true&&Array.isArray(input.catalog?.personas)
+    ? {...input.catalog,personas:input.catalog.personas.map(p=>({...p,released:true}))}
+    : input.catalog;
+  const catalog=cleanCatalog(candidate,previous);
   const privateKey=crypto.randomUUID();
-  const publicCatalog={...catalog,privateKey,personas:catalog.personas.map(p=>p.released?p:(({sheet,translation,introduction,keywords,...visible})=>visible)(p))};
+  const publicCatalog={...catalog,privateKey,personas:catalog.personas.map(({tokens,...p})=>p.released?p:(({sheet,translation,introduction,keywords,...visible})=>visible)(p))};
   const oldImages=new Set(before.catalog.personas.map(p=>p.image).filter(Boolean));const usedImages=new Set(catalog.personas.map(p=>p.image).filter(Boolean));const uploaded=new Set();const validated=[];
   for(const image of input.images){check(image&&IMAGE_PATH.test(image.path)&&usedImages.has(image.path)&&!uploaded.has(image.path),'사용할 이미지 경로를 확인해 주세요.');check(typeof image.base64==='string'&&image.base64.length<=480000&&/^[A-Za-z0-9+/]+={0,2}$/.test(image.base64),'이미지 파일이 너무 크거나 잘못되었습니다.');let bytes;try{bytes=decode64(image.base64);}catch{throw new HttpError(400,'이미지 파일을 읽지 못했습니다.');}check(bytes.length<=350*1024,'이미지는 350KB 이하여야 합니다.');webpDimensions(bytes);const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');check(image.path===`images/${hash}.webp`,'이미지 내용이 파일 이름과 일치하지 않습니다.');uploaded.add(image.path);validated.push(image);}
   for(const image of usedImages)check(oldImages.has(image)||uploaded.has(image),'새 이미지 파일이 빠졌습니다. 이미지를 다시 선택해 주세요.');

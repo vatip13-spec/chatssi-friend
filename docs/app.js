@@ -5,7 +5,6 @@ let world = '', character = '', active = null, timer, previousFocus;
 const expanded = new Set(), cart = new Set();
 const worldName = id => catalog.worlds.find(w => w.id === id)?.name || '';
 const characterName = id => catalog.characters.find(c => c.id === id)?.name || '';
-const tokens = () => '';
 const photo = p => p.image && IMAGE_PATH.test(p.image)
   ? `<img src="./${p.image}" alt="${esc(p.name)}" loading="lazy" decoding="async">`
   : '<span class="placeholder" aria-hidden="true">p.</span>';
@@ -19,7 +18,6 @@ function render() {
   const list = catalog.personas.filter(p => (!world || p.worldId === world) && (!character || p.characterId === character)
     && [p.name, worldName(p.worldId), characterName(p.characterId), p.description, ...(p.keywords || [])].join(' ').toLocaleLowerCase().includes(q));
   if ($('sort').value === 'name') list.sort((a,b) => a.name.localeCompare(b.name, 'ko'));
-  else if ($('sort').value === 'tokens') list.sort((a,b) => (a.tokens ?? Infinity)-(b.tokens ?? Infinity));
   else list.sort((a,b) => b.createdAt.localeCompare(a.createdAt));
   const countWorld = w => catalog.personas.filter(p=>!w || p.worldId===w).length;
   const chooseButton = (w,c,label,cls) => action(label, `data-world="${esc(w)}" data-character="${esc(c)}"`,cls);
@@ -48,8 +46,7 @@ function openDetail(id) {
 }
 function openCart() {
   active='cart'; const list=[...cart].map(id=>catalog.personas.find(p=>p.id===id)).filter(Boolean);
-  const unknown=list.filter(p=>p.tokens===null).length;
-  $('content').innerHTML=`<h2 id="modalTitle">장바구니 (${list.length})</h2>${list.map(p=>`<div class="cartrow">${photo(p)}<div><b>${esc(p.name)}</b><div class="muted">${esc(worldName(p.worldId))} · ${esc(characterName(p.characterId))}${tokens(p)?' · '+tokens(p):''}</div></div>${action('삭제 ×',`data-toggle="${esc(p.id)}"`,'remove')}</div>`).join('')||'<p class="empty">아직 담은 페르소나가 없습니다.</p>'}<label for="filename">로어북 이름</label><input id="filename" placeholder="로어북 이름" value="My NPC Collection"><button class="black" id="download" ${list.length?'':'disabled'}>로어북 JSON 내려받기</button><p class="muted download-note">선택한 페르소나의 시트가 각각 하나의 항목으로 저장됩니다. 실리태번의 로어북에서 가져오세요.</p>`;showModal();
+  $('content').innerHTML=`<h2 id="modalTitle">장바구니 (${list.length})</h2>${list.map(p=>`<div class="cartrow">${photo(p)}<div><b>${esc(p.name)}</b><div class="muted">${esc(worldName(p.worldId))} · ${esc(characterName(p.characterId))}</div></div>${action('삭제 ×',`data-toggle="${esc(p.id)}"`,'remove')}</div>`).join('')||'<p class="empty">아직 담은 페르소나가 없습니다.</p>'}<label for="filename">로어북 이름</label><input id="filename" placeholder="로어북 이름" value="My NPC Collection"><button class="black" id="download" ${list.length?'':'disabled'}>로어북 JSON 내려받기</button><p class="muted download-note">선택한 페르소나의 시트가 각각 하나의 항목으로 저장됩니다. 실리태번의 로어북에서 가져오세요.</p>`;showModal();
 }
 async function copySheet(id,translation=false) {
   const p=catalog.personas.find(p=>p.id===id); if(!p)return;
