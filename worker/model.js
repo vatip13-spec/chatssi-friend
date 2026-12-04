@@ -22,7 +22,7 @@ export function cleanCatalog(input,previous,now=new Date().toISOString()){
     check(Array.isArray(p.keywords)&&p.keywords.length<=30,'로어북 키워드는 30개 이하로 입력해 주세요.');
     const keywords=[...new Set(p.keywords.map(k=>string(k,100,'키워드')))];
     const sheet=string(p.sheet,50000,'페르소나 시트',false);check(sheet.trim(),'페르소나 시트를 입력해 주세요.');
-    const clean={id:id(p.id,'페르소나'),name:string(p.name,100,'이름'),worldId:p.worldId,characterId:p.characterId,description:string(p.description,200,'짧은 설명',false).trim(),tokens:p.tokens,keywords,sheet,image:p.image};
+    const clean={released:p.released===undefined?true:p.released===true,introduction:string(p.introduction||'',10000,'상세 소개',false),translation:string(p.translation||'',50000,'번역본',false),id:id(p.id,'페르소나'),name:string(p.name,100,'이름'),worldId:p.worldId,characterId:p.characterId,description:string(p.description,200,'짧은 설명',false).trim(),tokens:p.tokens,keywords,sheet,image:p.image};
     const prior=old.get(p.id);const unchanged=prior&&Object.entries(clean).every(([key,value])=>JSON.stringify(value)===JSON.stringify(prior[key]));
     return{...clean,createdAt:prior?.createdAt||now,updatedAt:unchanged?prior.updatedAt:now};
   });unique(personas,'페르소나');

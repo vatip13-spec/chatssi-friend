@@ -33,7 +33,7 @@ function render() {
   $('breadcrumb').textContent=['전체',worldName(world),characterName(character)].filter(Boolean).join(' / ');
   $('selectionLabel').textContent = character ? `${characterName(character)}의 페르소나`:'페르소나 목록';
   $('result').textContent=`${list.length}명`; $('count').textContent=cart.size;
-  $('grid').innerHTML = list.map(p=>`<article>${action(`${photo(p)}<span class="tag">${esc(worldName(p.worldId))}</span>`,`data-detail="${esc(p.id)}" aria-label="${esc(p.name)} 상세 보기"`,'photo')}<div class="info"><h3>${action(esc(p.name),`data-detail="${esc(p.id)}"`,'namebutton')}</h3><div class="meta"><span class="muted">${esc(p.description || characterName(p.characterId))}</span><span class="token">${tokens(p)}</span></div>${action(cart.has(p.id)?'✓ 담기 완료':'+ 장바구니 담기',`data-toggle="${esc(p.id)}" aria-pressed="${cart.has(p.id)}"`,`cardbag ${cart.has(p.id)?'chosen':''}`)}</div></article>`).join('') || `<div class="empty">${catalog.personas.length?'검색 결과가 없습니다.':'아직 등록된 페르소나가 없습니다.'}</div>`;
+  $('grid').innerHTML = list.map(p=>`<article>${action(`${photo(p)}<span class="tag">${esc(worldName(p.worldId))}</span>`,`data-detail="${esc(p.id)}" aria-label="${esc(p.name)} 상세 보기"`,'photo')}<div class="info"><h3>${action(esc(p.name),`data-detail="${esc(p.id)}"`,'namebutton')}</h3><div class="meta"><span class="muted">${esc(p.description || characterName(p.characterId))}</span><span class="token">${tokens(p)}</span></div>${p.released===false?'':action(cart.has(p.id)?'✓ 담기 완료':'+ 장바구니 담기',`data-toggle="${esc(p.id)}" aria-pressed="${cart.has(p.id)}"`,`cardbag ${cart.has(p.id)?'chosen':''}`)}</div></article>`).join('') || `<div class="empty">${catalog.personas.length?'검색 결과가 없습니다.':'아직 등록된 페르소나가 없습니다.'}</div>`;
 }
 function notify(message) { $('toast').textContent=message; $('toast').hidden=false; $('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>{$('toast').hidden=true;$('toast').style.display='none';},2400); }
 function toggle(id) { if(cart.has(id)){cart.delete(id);notify('장바구니에서 뺐습니다.');}else{cart.add(id);notify('장바구니에 담았습니다.');}render(); if(active==='cart')openCart();else if(active)openDetail(active); }
@@ -44,17 +44,17 @@ function showModal() {
 function closeModal() { $('overlay').classList.remove('open');document.body.style.overflow='';active=null;previousFocus?.focus(); }
 function openDetail(id) {
   const p=catalog.personas.find(p=>p.id===id); if(!p)return; active=id;
-  $('content').innerHTML=`<div class="detail"><div>${photo(p)}</div><div><div class="eyebrow">${esc([worldName(p.worldId),characterName(p.characterId)].filter(Boolean).join(' / '))}</div><h2 id="modalTitle">${esc(p.name)}</h2><p>${esc(p.description)}${p.description&&tokens(p)?' · ':''}${tokens(p)}</p><div class="sheet">${esc(p.sheet)}</div>${action('시트 복사',`data-copy="${esc(p.id)}"`,'outline')} ${action(cart.has(id)?'장바구니에서 빼기':'장바구니 담기',`data-toggle="${esc(p.id)}"`,'black')}</div></div>`;showModal();
+  $('content').innerHTML=`<div class="detail"><div>${photo(p)}</div><div><div class="eyebrow">${esc([worldName(p.worldId),characterName(p.characterId)].filter(Boolean).join(' / '))}</div><h2 id="modalTitle">${esc(p.name)}</h2><p>${esc(p.description)}</p>${p.released===false?'<p>전체 공개를 준비하고 있어요.</p>':`<h3>페르소나 소개</h3><div class="sheet">${esc(p.introduction||'')}</div><div class="sheet-columns"><section><h3>원문</h3><div class="sheet">${esc(p.sheet||'')}</div>${action('원문 복사',`data-copy="${esc(p.id)}"`,'outline')}</section><section><h3>한국어 번역본</h3><div class="sheet">${esc(p.translation||'번역본이 없습니다.')}</div>${p.translation?action('번역본 복사',`data-copy-translation="${esc(p.id)}"`,'outline'):''}</section></div>${action(cart.has(id)?'장바구니에서 빼기':'장바구니 담기',`data-toggle="${esc(p.id)}"`,'black')}`}</div></div>`;showModal();
 }
 function openCart() {
   active='cart'; const list=[...cart].map(id=>catalog.personas.find(p=>p.id===id)).filter(Boolean);
   const unknown=list.filter(p=>p.tokens===null).length;
   $('content').innerHTML=`<h2 id="modalTitle">장바구니 (${list.length})</h2>${list.map(p=>`<div class="cartrow">${photo(p)}<div><b>${esc(p.name)}</b><div class="muted">${esc(worldName(p.worldId))} · ${esc(characterName(p.characterId))}${tokens(p)?' · '+tokens(p):''}</div></div>${action('삭제 ×',`data-toggle="${esc(p.id)}"`,'remove')}</div>`).join('')||'<p class="empty">아직 담은 페르소나가 없습니다.</p>'}<p>등록된 토큰 합계: <b>${list.reduce((s,p)=>s+(p.tokens||0),0).toLocaleString()} T</b>${unknown?` <span class="muted">(${unknown}명은 토큰 미입력)</span>`:''}</p><label for="filename">로어북 이름</label><input id="filename" placeholder="로어북 이름" value="My NPC Collection"><button class="black" id="download" ${list.length?'':'disabled'}>로어북 JSON 내려받기</button><p class="muted download-note">선택한 페르소나의 시트가 각각 하나의 항목으로 저장됩니다. 실리태번의 로어북에서 가져오세요.</p>`;showModal();
 }
-async function copySheet(id) {
+async function copySheet(id,translation=false) {
   const p=catalog.personas.find(p=>p.id===id); if(!p)return;
-  try { await navigator.clipboard.writeText(p.sheet);notify('시트를 복사했습니다.'); }
-  catch {const textarea=document.createElement('textarea');textarea.value=p.sheet;document.body.append(textarea);textarea.select();let ok=false;try{ok=document.execCommand('copy');}catch{}textarea.remove();notify(ok?'시트를 복사했습니다.':'시트 본문을 직접 복사해 주세요.');}
+  try { await navigator.clipboard.writeText(translation?p.translation:p.sheet);notify('시트를 복사했습니다.'); }
+  catch {const textarea=document.createElement('textarea');textarea.value=translation?p.translation:p.sheet;document.body.append(textarea);textarea.select();let ok=false;try{ok=document.execCommand('copy');}catch{}textarea.remove();notify(ok?'시트를 복사했습니다.':'시트 본문을 직접 복사해 주세요.');}
 }
 function download() {
   const list=[...cart].map(id=>catalog.personas.find(p=>p.id===id)).filter(Boolean); if(!list.length)return;
@@ -64,7 +64,7 @@ function download() {
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-world'))choose(b.dataset.world,b.dataset.character);
   if(b.dataset.expand){expanded.has(b.dataset.expand)?expanded.delete(b.dataset.expand):expanded.add(b.dataset.expand);render();}
-  if(b.dataset.detail)openDetail(b.dataset.detail);if(b.dataset.toggle)toggle(b.dataset.toggle);if(b.dataset.copy)void copySheet(b.dataset.copy);if(b.id==='download')download();
+  if(b.dataset.detail)openDetail(b.dataset.detail);if(b.dataset.toggle)toggle(b.dataset.toggle);if(b.dataset.copy)void copySheet(b.dataset.copy);if(b.dataset.copyTranslation)void copySheet(b.dataset.copyTranslation,true);if(b.id==='download')download();
 });
 $('search').addEventListener('input',render);$('sort').addEventListener('change',render);$('openCart').addEventListener('click',openCart);$('closeModal').addEventListener('click',closeModal);
 $('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeModal();});
