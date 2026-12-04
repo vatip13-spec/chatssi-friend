@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T08:56:41.041Z",
+  "updatedAt": "2026-12-04T12:07:59.881Z",
   "worlds": [
     {
       "id": "world-1",
@@ -10,11 +10,22 @@
   "characters": [
     {
       "id": "009f7201-63db-4511-a81c-45c92469f53f",
-      "name": "직업",
+      "name": "자영업자",
       "worldId": "world-1"
     }
   ],
   "personas": [
+    {
+      "released": false,
+      "id": "c80264c4-c6c7-4fb7-8295-aff84a4787e8",
+      "name": "루나",
+      "worldId": "world-1",
+      "characterId": "009f7201-63db-4511-a81c-45c92469f53f",
+      "description": "입은 험하고 성격은 까칠하지만, 정작 친구에게 무슨 일이 생기면 가장 먼저 달려오는 의리파 타투이스트.",
+      "image": "images/7afc248b63d7166f567c225d457232a086186e7b0f2801aa5558b5f61b8c3c4d.webp",
+      "createdAt": "2026-12-04T12:07:59.881Z",
+      "updatedAt": "2026-12-04T12:07:59.881Z"
+    },
     {
       "released": false,
       "id": "6915e9b0-2f5b-405d-af58-4044433087e5",
@@ -27,5 +38,5 @@
       "updatedAt": "2026-12-04T08:56:41.041Z"
     }
   ],
-  "privateKey": "23c18de5-6e50-4b0c-9638-e00f509fe725"
+  "privateKey": "6bcc07fe-37ba-47c1-a62a-6070af677fc4"
 }
