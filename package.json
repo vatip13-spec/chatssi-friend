@@ -1,0 +1,10 @@
+{
+  "name": "chatssi-friend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:worker": "node scripts/build-worker.mjs",
+    "test": "node scripts/build-worker.mjs && node --test tests/*.test.mjs"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "updatedAt": null,
+  "worlds": [
+    {
+      "id": "world-1",
+      "name": "DKU"
+    },
+    {
+      "id": "world-2",
+      "name": "헤일대"
+    },
+    {
+      "id": "world-3",
+      "name": "부두보이즈"
+    },
+    {
+      "id": "world-4",
+      "name": "마블"
+    },
+    {
+      "id": "world-5",
+      "name": "콜옵"
+    },
+    {
+      "id": "world-6",
+      "name": "기타"
+    }
+  ],
+  "characters": [],
+  "personas": []
+}
