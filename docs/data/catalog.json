@@ -1,26 +1,31 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T08:44:18.619Z",
+  "updatedAt": "2026-12-04T08:56:41.041Z",
   "worlds": [
     {
       "id": "world-1",
       "name": "현대세계관"
     }
   ],
-  "characters": [],
+  "characters": [
+    {
+      "id": "009f7201-63db-4511-a81c-45c92469f53f",
+      "name": "직업",
+      "worldId": "world-1"
+    }
+  ],
   "personas": [
     {
       "released": false,
       "id": "6915e9b0-2f5b-405d-af58-4044433087e5",
       "name": "해리엇 윈슬로",
       "worldId": "world-1",
-      "characterId": null,
+      "characterId": "009f7201-63db-4511-a81c-45c92469f53f",
       "description": "해리엇 윈슬로는 마을에서 맛있는 빵을 만드는 제빵사입니다.",
-      "tokens": 398,
       "image": "images/a3e4332a456182b4b42fdb6f9c7d6b51ae276c0800fc5d53e47a3d3136a15298.webp",
       "createdAt": "2026-12-04T08:44:18.619Z",
-      "updatedAt": "2026-12-04T08:44:18.619Z"
+      "updatedAt": "2026-12-04T08:56:41.041Z"
     }
   ],
-  "privateKey": "3e4d9eb0-21d5-4b61-8d3b-cb13510c39fc"
+  "privateKey": "23c18de5-6e50-4b0c-9638-e00f509fe725"
 }
