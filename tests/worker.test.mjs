@@ -50,3 +50,32 @@ test('bulk release publishes every world and keeps token counts in the private c
     assert.equal(mock.calls.filter(c=>c.path.endsWith('/git/refs/heads/main')).length,1);
   }finally{globalThis.fetch=original;}
 });
+
+test('preview data requires a password session and its HTML contains only a login shell',async()=>{
+  const env=environment();
+  assert.equal((await request(env,'/api/preview/catalog')).status,401);
+  const html=await request(env,'/preview');assert.equal(html.status,200);
+  assert.equal(html.headers.get('Cache-Control'),'no-store');
+  const text=await html.text();assert.match(text,/type="password"/);assert.match(text,/id="storeView" hidden/);
+  assert.doesNotMatch(text,/PRIVATE ORIGINAL|catalog:\{|"personas":/);
+});
+test('full preview reads private contents without publishing or changing any release state',async()=>{
+  const env=environment(),session=await login(env),original=globalThis.fetch,mock=mockGithub();env.GITHUB_TOKEN='test-token';
+  const full={...initial,personas:[{id:'p1',name:'Name',sheet:'PRIVATE ORIGINAL',introduction:'PRIVATE INTRO',translation:'PRIVATE KOREAN',keywords:['PRIVATE KEY'],released:false,tokens:999,image:null}]};
+  const saved=JSON.stringify(full);await env.CONFIG.put('catalog:preview-key',saved);
+  globalThis.fetch=(url,options)=>new URL(url).pathname.endsWith('/contents/docs/data/catalog.json')
+    ? Promise.resolve(Response.json({...initial,privateKey:'preview-key',personas:[{id:'p1',name:'Name',released:false}]})):mock.fetch(url,options);
+  try{
+    const r=await request(env,'/api/preview/catalog',undefined,session);assert.equal(r.status,200);
+    const result=await r.json();assert.equal(result.preview,true);assert.equal(result.catalog.personas[0].released,true);
+    assert.equal(result.catalog.personas[0].sheet,'PRIVATE ORIGINAL');assert.equal(result.catalog.personas[0].translation,'PRIVATE KOREAN');assert.deepEqual(result.catalog.personas[0].keywords,['PRIVATE KEY']);
+    assert.equal(Object.hasOwn(result.catalog.personas[0],'tokens'),false);assert.equal(Object.hasOwn(result.catalog,'privateKey'),false);
+    assert.equal(await env.CONFIG.get('catalog:preview-key'),saved);assert.ok(mock.calls.every(c=>c.method==='GET'));
+    assert.equal(r.headers.get('Cache-Control'),'no-store');
+  }finally{globalThis.fetch=original;}
+});
+test('preview fails closed when private catalog contents are unavailable',async()=>{
+  const env=environment(),session=await login(env),original=globalThis.fetch;
+  globalThis.fetch=async()=>Response.json({...initial,privateKey:'missing-private-data'});
+  try{const r=await request(env,'/api/preview/catalog',undefined,session);assert.equal(r.status,503);assert.equal((await r.json()).catalog,undefined);}finally{globalThis.fetch=original;}
+});

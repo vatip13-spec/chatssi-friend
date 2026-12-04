@@ -4,6 +4,7 @@
 
 - 공개 페이지: https://vatip13-spec.github.io/chatssi-friend/
 - 관리자: https://persona-admin.chatssi-friend.workers.dev/
+- 비밀번호 전용 전체공개 테스트: https://persona-admin.chatssi-friend.workers.dev/preview (기존 관리자 비밀번호)
 - 공개 파일: `docs/` (GitHub Pages 게시 원본: `main` 브랜치의 `/docs`)
 - 관리자 화면: `admin/`
 - 관리자 API: `worker/`
@@ -67,3 +68,7 @@ GitHub Pages는 저장소 Settings → Pages → Deploy from a branch → `main`
 ## 검증 범위
 
 테스트는 인증·세션·CSRF·요청 크기 제한·데이터 검증·파일 검사·GitHub 원자적 게시·동시 수정 충돌을 확인합니다. 실제 외부 서비스 연결 상태는 구축 결과 안내를 참고하세요.
+
+## 전체공개 전 테스트
+
+관리자 상단의 전체공개 테스트에서 저장된 전체 내용을 확인합니다. 비밀번호로 인증한 요청만 비공개 원문·번역본·키워드를 받을 수 있습니다. 테스트 API는 공개 상태를 저장하거나 GitHub에 게시하지 않습니다. 원하는 페르소나를 장바구니에 담아 로어북 JSON을 내려받으세요. 테스트 로어북은 캐릭터 정의 전·초록불·대소문자 구분 아니오·Whole word 아니오·재귀 활성화 및 추가 재귀 금지로 생성합니다.

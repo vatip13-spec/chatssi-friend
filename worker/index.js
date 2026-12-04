@@ -96,6 +96,13 @@ export default {async fetch(request,env){
     if(url.pathname.startsWith('/api/image/')&&request.method==='GET'){const path=url.pathname.slice('/api/image/'.length);check(IMAGE_PATH.test(path),'잘못된 이미지 경로입니다.');const r=await github(await githubToken(env),`/contents/docs/${path}?ref=${BRANCH}`,{binary:true});return new Response(r.body,{headers:{...securityHeaders,'Content-Type':'image/webp'}});}
     if(url.pathname==='/api/logout'&&request.method==='POST')return response({ok:true},200,{'Set-Cookie':`${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`});
     if(url.pathname==='/api/connection'&&request.method==='POST')return await connect(request,env);
+    if(url.pathname==='/api/preview/catalog'&&request.method==='GET'){
+      const token=await githubToken(env),current=token?await snapshot(token):await publicSnapshot();
+      const full=await privateCatalog(env,current.catalog);
+      const catalog={version:full.version,updatedAt:full.updatedAt,worlds:full.worlds,characters:full.characters,
+        personas:full.personas.map(({tokens,...p})=>({...p,released:true}))};
+      return response({catalog,preview:true});
+    }
     if(url.pathname==='/api/catalog'&&request.method==='GET'){const token=await githubToken(env);const current=token?await snapshot(token):await publicSnapshot();return response({...current,catalog:await privateCatalog(env,current.catalog),tree:undefined,connected:!!token});}
     if(url.pathname==='/api/publish'&&request.method==='POST')return await publish(request,env);
     return response({error:'페이지를 찾을 수 없습니다.'},404);
