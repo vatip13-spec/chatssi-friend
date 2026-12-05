@@ -1,10 +1,14 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T08:03:23.444Z",
+  "updatedAt": "2026-12-05T08:50:08.861Z",
   "worlds": [
     {
       "id": "world-1",
       "name": "현대세계관"
+    },
+    {
+      "id": "8ffe84a8-62c9-4760-8c46-43f255e0be70",
+      "name": "판타지세계관"
     }
   ],
   "characters": [
@@ -22,9 +26,74 @@
       "id": "a3f8aeb9-4153-47bb-9f25-9003dd650521",
       "name": "뒷세계",
       "worldId": "world-1"
+    },
+    {
+      "id": "85d1e3d5-16d9-44ca-a57f-b47a53ca7a20",
+      "name": "아카데미",
+      "worldId": "8ffe84a8-62c9-4760-8c46-43f255e0be70"
+    },
+    {
+      "id": "17d81dea-0e75-4779-a0ee-924e79746854",
+      "name": "콜오브듀티",
+      "worldId": "world-1"
     }
   ],
   "personas": [
+    {
+      "released": false,
+      "id": "2562be0e-44a9-4d78-a209-c0170479cb04",
+      "name": "키시(Kish)",
+      "worldId": "world-1",
+      "characterId": null,
+      "description": "첫인상은 차갑지만 알고 보면 느긋하고 엉뚱한 반전 매력의 소유자. 먹는 것과 유행에 진심인 의외의 정보통. 정수리에는 정체불명의 안테나 한 가닥이 굳건히 솟아 있다. 혹시 진짜 본체는 따로 있는 게 아닐까?",
+      "image": "images/cecd032773734c203349a6125af5244c34eb1b4dfa038ee7776f292e543e0073.webp",
+      "createdAt": "2026-12-05T08:50:08.861Z",
+      "updatedAt": "2026-12-05T08:50:08.861Z"
+    },
+    {
+      "released": false,
+      "id": "7d29eaa6-aeae-4bc9-bb7b-350af979e9a2",
+      "name": "오필리아 가드너",
+      "worldId": "world-1",
+      "characterId": "17d81dea-0e75-4779-a0ee-924e79746854",
+      "description": "핑크 머리 헬기 조종사, 임무 시엔 든든할지도 모른다.",
+      "image": "images/006725c5fc74b77fff257a21dea3826334e775d7ab770aa5de8a2d33fe71e39e.webp",
+      "createdAt": "2026-12-05T08:50:08.861Z",
+      "updatedAt": "2026-12-05T08:50:08.861Z"
+    },
+    {
+      "released": false,
+      "id": "3e257a61-415f-4dc0-9a19-ee06378270e2",
+      "name": "미하일 이바노프",
+      "worldId": "world-1",
+      "characterId": "17d81dea-0e75-4779-a0ee-924e79746854",
+      "description": "자기 양말은 못찾지만 표적은 놓치지 않는 저격수",
+      "image": "images/2a2eb09ec40257e7ed8685cadb1d6020b4f5f04a06ee9ec98b1bade97a6a2e50.webp",
+      "createdAt": "2026-12-05T08:50:08.861Z",
+      "updatedAt": "2026-12-05T08:50:08.861Z"
+    },
+    {
+      "released": false,
+      "id": "3cfb56b8-1699-47e9-9fad-fc1bbcec6435",
+      "name": "샤리히 벨루아",
+      "worldId": "8ffe84a8-62c9-4760-8c46-43f255e0be70",
+      "characterId": "85d1e3d5-16d9-44ca-a57f-b47a53ca7a20",
+      "description": "오만한 귀족 창술사, 그런데 부탁하면 다 들어준다고 하는데…",
+      "image": "images/e391e150d1a50d43b34b7b0cabb299882b96787b0d80996f6b8a3d9ad3b2b096.webp",
+      "createdAt": "2026-12-05T08:50:08.861Z",
+      "updatedAt": "2026-12-05T08:50:08.861Z"
+    },
+    {
+      "released": false,
+      "id": "1aac8a70-3eaa-4a0b-922d-f247d124d491",
+      "name": "아서",
+      "worldId": "8ffe84a8-62c9-4760-8c46-43f255e0be70",
+      "characterId": "85d1e3d5-16d9-44ca-a57f-b47a53ca7a20",
+      "description": "검 하나에 의지하는 평민 고아, 그가 앞으로 무엇이 될지는 모른다.",
+      "image": "images/7d497e2dfb440e9e871fa7c5bdb92e10d652bd79010cef3207018c9fcf80fc25.webp",
+      "createdAt": "2026-12-05T08:50:08.861Z",
+      "updatedAt": "2026-12-05T08:50:08.861Z"
+    },
     {
       "released": false,
       "id": "aaa8e39d-b8c2-4ebd-9dde-bc8e50da20fe",
@@ -114,5 +183,5 @@
       "updatedAt": "2026-12-05T07:49:09.535Z"
     }
   ],
-  "privateKey": "bf5065bf-2251-44bc-8755-736856a920d6"
+  "privateKey": "dcef5ef3-8e53-49c0-860e-9756692140e6"
 }
