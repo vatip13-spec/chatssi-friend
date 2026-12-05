@@ -16,8 +16,8 @@ function updateState(){
   $('publish').disabled=!dirty||busy||!connected||!revision;
   $('publish').textContent=busy?'게시 중…':'게시하기';
   const unreleased=catalog.personas.filter(p=>p.released===false).length;
-  $('releaseAll').disabled=!loaded||busy||!connected||!revision||unreleased===0||!releaseConfirmed();
-  $('releaseAll').textContent=catalog.personas.length&&unreleased===0?'전체공개 완료':'전체공개';
+  $('releaseAll').disabled=!loaded||busy||!connected||!revision||catalog.personas.length===0||!releaseConfirmed();
+  $('releaseAll').textContent=catalog.personas.length&&unreleased===0?'전체공개 업데이트':'전체공개';
   $('reload').disabled=busy;
   $('newPersona').disabled=!loaded||busy;
   $('addWorld').querySelectorAll('input,button').forEach(el=>el.disabled=!loaded||busy);

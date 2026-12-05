@@ -10,8 +10,11 @@
   <script type="module" src="/preview/app.js"></script>
 </head>
 <body>
+<!-- PREVIEW_LOGIN_START -->
 <main id="loginView" class="preview-login"><form id="loginForm" class="preview-login-card"><div class="brand">persona club.<small>전체공개 테스트</small></div><h1>비밀번호로 들어가기</h1><p>기존 관리자 비밀번호를 입력해 주세요.</p><label for="password">비밀번호</label><input id="password" type="password" autocomplete="current-password" required maxlength="200"><button class="black" id="loginButton" type="submit">들어가기</button><p id="loginError" role="alert"></p></form></main>
-<div id="storeView" hidden><div class="preview-banner"><div><b>전체공개 테스트</b><span>등록된 페르소나의 전체 내용을 미리 확인하는 비밀번호 전용 페이지입니다.</span></div><div class="preview-actions"><button type="button" id="refreshCatalog">최신 내용 불러오기</button><a href="/">관리자</a><button type="button" id="logoutPreview">로그아웃</button></div></div>
+<!-- PREVIEW_LOGIN_END -->
+<div id="storeView" hidden><!-- PREVIEW_BANNER_START --><div class="preview-banner"><div><b>전체공개 테스트</b><span>등록된 페르소나의 전체 내용을 미리 확인하는 비밀번호 전용 페이지입니다.</span></div><div class="preview-actions"><button type="button" id="refreshCatalog">최신 내용 불러오기</button><a href="/">관리자</a><button type="button" id="logoutPreview">로그아웃</button></div></div>
+<!-- PREVIEW_BANNER_END -->
   <a class="skip" href="#collection">페르소나 목록으로</a>
   <header><div class="top"><div class="brand">persona club.<small>챗시의 펠소는 친구</small></div><div class="header-search"><span aria-hidden="true">⌕</span><input id="search" placeholder="페르소나, 소분류 이름 검색" aria-label="검색" type="search"></div><button class="bag" id="selectAll">전체 담기</button><button class="bag" id="openCart">장바구니 <b id="count">0</b></button></div></header>
   <main class="wrap shop"><aside><div class="mobileCategories"><nav class="mobileRow main" id="mobileWorld" aria-label="세계관"></nav><nav class="mobileRow sub" id="mobileCharacter" aria-label="소분류"></nav></div><div class="categoryBody"><h2>카테고리</h2><nav id="nav" aria-label="세계관 및 소분류"></nav></div></aside><section id="collection"><div class="breadcrumb" id="breadcrumb"></div><div class="section"><h1 id="heading">전체 페르소나</h1><span class="muted" id="result" aria-live="polite"></span></div><div class="filter"><span class="muted" id="selectionLabel">페르소나 목록</span><select id="sort" aria-label="정렬"><option value="new">최근 등록순</option><option value="name">이름순</option></select></div><div class="grid" id="grid"><p class="empty">페르소나를 불러오고 있습니다.</p></div></section></main>

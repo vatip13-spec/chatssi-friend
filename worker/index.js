@@ -1,6 +1,7 @@
 import {IMAGE_PATH} from '../docs/shared.js';
 import {HttpError,check,cleanCatalog,webpDimensions} from './model.js';
 import {ASSETS} from './assets.js';
+import {RELEASE_BUNDLE} from './release-bundle.js';
 const REPO='vatip13-spec/chatssi-friend', BRANCH='main', CATALOG_PATH='docs/data/catalog.json';
 const PUBLIC_URL='https://vatip13-spec.github.io/chatssi-friend/';
 const COOKIE='__Host-persona_session',SESSION_SECONDS=8*60*60;
@@ -57,8 +58,10 @@ async function publish(request,env){
   const previousById=new Map(previous.personas.map(p=>[p.id,p]));
   const newlyReleased=catalog.personas.some(p=>p.released&&(!previousById.has(p.id)||previousById.get(p.id).released===false));
   if(input.releaseAll===true||newlyReleased)check(input.releaseConfirmation?.contents===true&&input.releaseConfirmation?.publicAccess===true,'전체공개하려면 두 확인 항목을 모두 선택해 주세요.');
+  const siteVersion=input.releaseAll===true?RELEASE_BUNDLE.version:(previous.siteVersion||before.catalog.siteVersion);
+  if(siteVersion)catalog.siteVersion=siteVersion;
   const privateKey=crypto.randomUUID();
-  const publicCatalog={...catalog,privateKey,personas:catalog.personas.map(({tokens,...p})=>p.released?p:(({sheet,translation,introduction,keywords,...visible})=>visible)(p))};
+  const publicCatalog={...catalog,privateKey,personas:catalog.personas.map(p=>{const {tokens,...withoutTokens}=p;return p.released?(siteVersion?p:withoutTokens):(({sheet,translation,introduction,keywords,...visible})=>visible)(withoutTokens);})};
   const oldImages=new Set(before.catalog.personas.map(p=>p.image).filter(Boolean));const usedImages=new Set(catalog.personas.map(p=>p.image).filter(Boolean));const uploaded=new Set();const validated=[];
   for(const image of input.images){check(image&&IMAGE_PATH.test(image.path)&&usedImages.has(image.path)&&!uploaded.has(image.path),'사용할 이미지 경로를 확인해 주세요.');check(typeof image.base64==='string'&&image.base64.length<=480000&&/^[A-Za-z0-9+/]+={0,2}$/.test(image.base64),'이미지 파일이 너무 크거나 잘못되었습니다.');let bytes;try{bytes=decode64(image.base64);}catch{throw new HttpError(400,'이미지 파일을 읽지 못했습니다.');}check(bytes.length<=350*1024,'이미지는 350KB 이하여야 합니다.');webpDimensions(bytes);const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');check(image.path===`images/${hash}.webp`,'이미지 내용이 파일 이름과 일치하지 않습니다.');uploaded.add(image.path);validated.push(image);}
   for(const image of usedImages)check(oldImages.has(image)||uploaded.has(image),'새 이미지 파일이 빠졌습니다. 이미지를 다시 선택해 주세요.');
@@ -68,9 +71,15 @@ async function publish(request,env){
   await env.CONFIG.put('catalog:'+privateKey,JSON.stringify(catalog));
   const blob=await github(token,'/git/blobs',{method:'POST',body:{content:JSON.stringify(publicCatalog,null,2)+'\n',encoding:'utf-8'}});
   tree.push({path:CATALOG_PATH,mode:'100644',type:'blob',sha:blob.sha});
+  if(input.releaseAll===true){
+    for(const [path,content] of Object.entries(RELEASE_BUNDLE.files)){
+      const asset=await github(token,'/git/blobs',{method:'POST',body:{content,encoding:'utf-8'}});
+      tree.push({path,mode:'100644',type:'blob',sha:asset.sha});
+    }
+  }
   for(const image of oldImages)if(IMAGE_PATH.test(image)&&!usedImages.has(image))tree.push({path:`docs/${image}`,mode:'100644',type:'blob',sha:null});
   const nextTree=await github(token,'/git/trees',{method:'POST',body:{base_tree:before.tree,tree}});
-  const commit=await github(token,'/git/commits',{method:'POST',body:{message:`Publish persona catalog (${catalog.personas.length} personas)`,tree:nextTree.sha,parents:[before.revision]}});
+  const commit=await github(token,'/git/commits',{method:'POST',body:{message:input.releaseAll===true?`Publish tested persona page and full catalog (${catalog.personas.length} personas)`:`Publish persona catalog (${catalog.personas.length} personas)`,tree:nextTree.sha,parents:[before.revision]}});
   await github(token,`/git/refs/heads/${BRANCH}`,{method:'PATCH',body:{sha:commit.sha,force:false}});
   console.log(JSON.stringify({event:'catalog_published',revision:commit.sha,personas:catalog.personas.length,images:validated.length}));
   return response({catalog,revision:commit.sha,url:PUBLIC_URL});
@@ -103,7 +112,7 @@ export default {async fetch(request,env){
       const token=await githubToken(env),current=token?await snapshot(token):await publicSnapshot();
       const full=await privateCatalog(env,current.catalog);
       const catalog={version:full.version,updatedAt:full.updatedAt,worlds:full.worlds,characters:full.characters,
-        personas:full.personas.map(({tokens,...p})=>({...p,released:true}))};
+        personas:full.personas.map(p=>({...p,released:true}))};
       return response({catalog,preview:true});
     }
     if(url.pathname==='/api/catalog'&&request.method==='GET'){const token=await githubToken(env);const current=token?await snapshot(token):await publicSnapshot();return response({...current,catalog:await privateCatalog(env,current.catalog),tree:undefined,connected:!!token});}
