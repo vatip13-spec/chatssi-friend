@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T12:07:59.881Z",
+  "updatedAt": "2026-12-05T07:49:09.535Z",
   "worlds": [
     {
       "id": "world-1",
@@ -12,9 +12,36 @@
       "id": "009f7201-63db-4511-a81c-45c92469f53f",
       "name": "자영업자",
       "worldId": "world-1"
+    },
+    {
+      "id": "936eb4c3-0074-442e-8969-d552c7b45eed",
+      "name": "대학생",
+      "worldId": "world-1"
     }
   ],
   "personas": [
+    {
+      "released": false,
+      "id": "d456aa24-8a4b-4f88-afac-56ec9b1ccc45",
+      "name": "윈터 서머스",
+      "worldId": "world-1",
+      "characterId": "936eb4c3-0074-442e-8969-d552c7b45eed",
+      "description": "속이 다 보이는 인간 래브라도 리트리버",
+      "image": "images/a0f35e5f716883bfadd9e6236f9365bf05595840fdd4f548a1e5d10744cabb6a.webp",
+      "createdAt": "2026-12-05T07:49:09.535Z",
+      "updatedAt": "2026-12-05T07:49:09.535Z"
+    },
+    {
+      "released": false,
+      "id": "7843f131-4822-4700-8964-8b6b183572c0",
+      "name": "에블린",
+      "worldId": "world-1",
+      "characterId": "936eb4c3-0074-442e-8969-d552c7b45eed",
+      "description": "느긋한 미대생 친구는 어떠세요? 주변에서 뭔가 특정한 일이 생길지도 모릅니다 👀",
+      "image": "images/b095225d8dd6c5073be792d6e03c5928ccb418f883b29cb7ea553ab5e5c3ea02.webp",
+      "createdAt": "2026-12-05T07:49:09.535Z",
+      "updatedAt": "2026-12-05T07:49:09.535Z"
+    },
     {
       "released": false,
       "id": "c80264c4-c6c7-4fb7-8295-aff84a4787e8",
@@ -24,7 +51,7 @@
       "description": "입은 험하고 성격은 까칠하지만, 정작 친구에게 무슨 일이 생기면 가장 먼저 달려오는 의리파 타투이스트.",
       "image": "images/7afc248b63d7166f567c225d457232a086186e7b0f2801aa5558b5f61b8c3c4d.webp",
       "createdAt": "2026-12-04T12:07:59.881Z",
-      "updatedAt": "2026-12-04T12:07:59.881Z"
+      "updatedAt": "2026-12-05T07:49:09.535Z"
     },
     {
       "released": false,
@@ -35,8 +62,8 @@
       "description": "해리엇 윈슬로는 마을에서 맛있는 빵을 만드는 제빵사입니다.",
       "image": "images/a3e4332a456182b4b42fdb6f9c7d6b51ae276c0800fc5d53e47a3d3136a15298.webp",
       "createdAt": "2026-12-04T08:44:18.619Z",
-      "updatedAt": "2026-12-04T08:56:41.041Z"
+      "updatedAt": "2026-12-05T07:49:09.535Z"
     }
   ],
-  "privateKey": "6bcc07fe-37ba-47c1-a62a-6070af677fc4"
+  "privateKey": "61ae1e3c-b165-4e83-8d9e-cb8ee663df75"
 }
