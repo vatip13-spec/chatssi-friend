@@ -82,3 +82,20 @@ test('cart edits survive reopening and modify only exported entry name and keywo
     assert.equal(exported.entries[0].content,'Original 0');assert.equal(vm.runInContext('catalog.personas[0].name',context),'Name 0');
   }
 });
+
+test('preview cart displays per-persona tokens and sums only selected registered values',async()=>{
+  const ui=page();ui.get('sort').value='new';const data=structuredClone(fixture);
+  data.personas.forEach(p=>p.released=true);data.personas[0].tokens=1234;data.personas[1].tokens=567;data.personas[2].tokens=null;
+  const context=vm.createContext({document:ui.document,esc:escapeHtml,IMAGE_PATH:/^images\//,makeLorebook,lorebookFilename,setTimeout:()=>0,clearTimeout(){},
+    fetch:async path=>Response.json(path==='/api/session'?{authenticated:true,csrf:'csrf'}:{catalog:data})});
+  const source=(await readFile(new URL('../preview/app.js',import.meta.url),'utf8')).replace(/^import .*;\n/,'').replace('void start();','globalThis.ready=start();');
+  vm.runInContext(source,context);await context.ready;
+  vm.runInContext("cart.add('p0');cart.add('p1');openCart();",context);
+  let html=ui.get('content').innerHTML;assert.match(html,/1,234 T/);assert.match(html,/567 T/);assert.match(html,/1,801 T/);
+  assert.ok(html.indexOf('id="cartTokenTotal"')<html.indexOf('id="download"'));
+  vm.runInContext("cart.add('p2');openCart();",context);html=ui.get('content').innerHTML;
+  assert.match(html,/미입력/);assert.match(html,/1,801 T/);assert.match(html,/1개 항목은 토큰 미입력/);
+  vm.runInContext("cart.delete('p0');openCart();",context);html=ui.get('content').innerHTML;assert.doesNotMatch(html,/1,801 T|1,234 T/);assert.match(html,/567 T/);
+  vm.runInContext("catalog.personas[1].tokens=0;openCart();",context);assert.match(ui.get('content').innerHTML,/0 T/);assert.match(ui.get('content').innerHTML,/1개 항목은 토큰 미입력/);
+  vm.runInContext("cart.clear();openCart();",context);assert.match(ui.get('content').innerHTML,/0 T/);assert.match(ui.get('content').innerHTML,/id="download" disabled/);
+});

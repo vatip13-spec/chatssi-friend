@@ -103,7 +103,7 @@ export default {async fetch(request,env){
       const token=await githubToken(env),current=token?await snapshot(token):await publicSnapshot();
       const full=await privateCatalog(env,current.catalog);
       const catalog={version:full.version,updatedAt:full.updatedAt,worlds:full.worlds,characters:full.characters,
-        personas:full.personas.map(({tokens,...p})=>({...p,released:true}))};
+        personas:full.personas.map(p=>({...p,released:true}))};
       return response({catalog,preview:true});
     }
     if(url.pathname==='/api/catalog'&&request.method==='GET'){const token=await githubToken(env);const current=token?await snapshot(token):await publicSnapshot();return response({...current,catalog:await privateCatalog(env,current.catalog),tree:undefined,connected:!!token});}

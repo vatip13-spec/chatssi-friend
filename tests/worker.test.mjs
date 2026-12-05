@@ -69,7 +69,7 @@ test('full preview reads private contents without publishing or changing any rel
     const r=await request(env,'/api/preview/catalog',undefined,session);assert.equal(r.status,200);
     const result=await r.json();assert.equal(result.preview,true);assert.equal(result.catalog.personas[0].released,true);
     assert.equal(result.catalog.personas[0].sheet,'PRIVATE ORIGINAL');assert.equal(result.catalog.personas[0].translation,'PRIVATE KOREAN');assert.deepEqual(result.catalog.personas[0].keywords,['PRIVATE KEY']);
-    assert.equal(Object.hasOwn(result.catalog.personas[0],'tokens'),false);assert.equal(Object.hasOwn(result.catalog,'privateKey'),false);
+    assert.equal(result.catalog.personas[0].tokens,999);assert.equal(Object.hasOwn(result.catalog,'privateKey'),false);
     assert.equal(await env.CONFIG.get('catalog:preview-key'),saved);assert.ok(mock.calls.every(c=>c.method==='GET'));
     assert.equal(r.headers.get('Cache-Control'),'no-store');
   }finally{globalThis.fetch=original;}
