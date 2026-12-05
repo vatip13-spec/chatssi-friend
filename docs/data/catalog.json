@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T09:00:58.936Z",
+  "updatedAt": "2026-12-05T10:19:59.918Z",
   "worlds": [
     {
       "id": "world-1",
@@ -39,6 +39,17 @@
     }
   ],
   "personas": [
+    {
+      "released": false,
+      "id": "0a874ffb-0c81-41aa-8bc3-5821d0b0e589",
+      "name": "유해진",
+      "worldId": "world-1",
+      "characterId": "936eb4c3-0074-442e-8969-d552c7b45eed",
+      "description": "가문 최초 방송 데뷔?! 그런데 출연 프로그램이 하필 동물농장이다.",
+      "image": "images/ac6ef564c00d6921d48a3d717d7cbe08510f03818d42e65da08bb3d1b64631fc.webp",
+      "createdAt": "2026-12-05T10:19:59.918Z",
+      "updatedAt": "2026-12-05T10:19:59.918Z"
+    },
     {
       "released": false,
       "id": "2562be0e-44a9-4d78-a209-c0170479cb04",
@@ -183,5 +194,5 @@
       "updatedAt": "2026-12-05T07:49:09.535Z"
     }
   ],
-  "privateKey": "13b10164-c0a7-4235-8119-e255087522df"
+  "privateKey": "15e6d2cf-54f6-4b3f-a594-4b781b75c1de"
 }
