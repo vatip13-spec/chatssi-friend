@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T10:19:59.918Z",
+  "updatedAt": "2026-12-05T10:28:00.084Z",
   "worlds": [
     {
       "id": "world-1",
@@ -48,7 +48,7 @@
       "description": "가문 최초 방송 데뷔?! 그런데 출연 프로그램이 하필 동물농장이다.",
       "image": "images/ac6ef564c00d6921d48a3d717d7cbe08510f03818d42e65da08bb3d1b64631fc.webp",
       "createdAt": "2026-12-05T10:19:59.918Z",
-      "updatedAt": "2026-12-05T10:19:59.918Z"
+      "updatedAt": "2026-12-05T10:28:00.084Z"
     },
     {
       "released": false,
@@ -194,5 +194,5 @@
       "updatedAt": "2026-12-05T07:49:09.535Z"
     }
   ],
-  "privateKey": "15e6d2cf-54f6-4b3f-a594-4b781b75c1de"
+  "privateKey": "7e728017-f026-4fb2-af01-896034211c9f"
 }
