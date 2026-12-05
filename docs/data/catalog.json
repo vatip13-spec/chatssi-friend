@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T11:22:29.304Z",
+  "updatedAt": "2026-12-05T11:30:16.645Z",
   "worlds": [
     {
       "id": "world-1",
@@ -39,6 +39,17 @@
     }
   ],
   "personas": [
+    {
+      "released": false,
+      "id": "3a2cce4b-189c-4157-8ff8-b8f5f4f18581",
+      "name": "최다나",
+      "worldId": "world-1",
+      "characterId": "936eb4c3-0074-442e-8969-d552c7b45eed",
+      "description": "아오삼에서 고스트 팬픽으로 이름 날리는 프리메드생 너드 최다나",
+      "image": "images/f82429dca45df64f49bb512d0d59666d7366856ab2178d82e177011f66fb88e0.webp",
+      "createdAt": "2026-12-05T11:30:16.645Z",
+      "updatedAt": "2026-12-05T11:30:16.645Z"
+    },
     {
       "released": false,
       "id": "0a874ffb-0c81-41aa-8bc3-5821d0b0e589",
@@ -194,5 +205,5 @@
       "updatedAt": "2026-12-05T11:22:29.304Z"
     }
   ],
-  "privateKey": "6ff9ecad-2787-473b-a47b-a64b777cc18d"
+  "privateKey": "023a809e-8978-4123-b2dd-d9eeeb74ad6a"
 }
