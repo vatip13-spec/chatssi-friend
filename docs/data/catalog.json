@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T07:49:09.535Z",
+  "updatedAt": "2026-12-05T08:03:23.444Z",
   "worlds": [
     {
       "id": "world-1",
@@ -10,16 +10,65 @@
   "characters": [
     {
       "id": "009f7201-63db-4511-a81c-45c92469f53f",
-      "name": "자영업자",
+      "name": "직업인",
       "worldId": "world-1"
     },
     {
       "id": "936eb4c3-0074-442e-8969-d552c7b45eed",
       "name": "대학생",
       "worldId": "world-1"
+    },
+    {
+      "id": "a3f8aeb9-4153-47bb-9f25-9003dd650521",
+      "name": "뒷세계",
+      "worldId": "world-1"
     }
   ],
   "personas": [
+    {
+      "released": false,
+      "id": "aaa8e39d-b8c2-4ebd-9dde-bc8e50da20fe",
+      "name": "카마엘 드미트리예비흐",
+      "worldId": "world-1",
+      "characterId": "a3f8aeb9-4153-47bb-9f25-9003dd650521",
+      "description": "당신의 집 근처에서 매일 담배피며 인사하는 그 사람, 마피아일 수 있습니다.",
+      "image": "images/43eb2564c8650fae288ed2ae830cbf4664e0c5ddde5a575a1411aabf33d38f3d.webp",
+      "createdAt": "2026-12-05T08:03:23.444Z",
+      "updatedAt": "2026-12-05T08:03:23.444Z"
+    },
+    {
+      "released": false,
+      "id": "fc93912d-7f59-4c41-848b-d4f1451a2676",
+      "name": "찰리 도슨",
+      "worldId": "world-1",
+      "characterId": "009f7201-63db-4511-a81c-45c92469f53f",
+      "description": "사건을 운으로 해결하는 유쾌한 형사, 하지만 진지할 때는 진지하다.",
+      "image": "images/294adeffc6091c069b9ba9273e79dc534e664210681526ff932e4504b7310569.webp",
+      "createdAt": "2026-12-05T08:03:23.444Z",
+      "updatedAt": "2026-12-05T08:03:23.444Z"
+    },
+    {
+      "released": false,
+      "id": "d067519d-4261-4a34-ad7a-6f6881e43dcc",
+      "name": "애쉬",
+      "worldId": "world-1",
+      "characterId": "009f7201-63db-4511-a81c-45c92469f53f",
+      "description": "노래는 다 아는데 얼굴은 안 알려진 록 가수, 2집은 언제 내지?",
+      "image": "images/79829473372f1b96e9f1307f4eae735ba64cbdfc32e905f3e7a7edf92db00664.webp",
+      "createdAt": "2026-12-05T08:03:23.444Z",
+      "updatedAt": "2026-12-05T08:03:23.444Z"
+    },
+    {
+      "released": false,
+      "id": "08cb6a5b-3724-47d6-b237-bbd92505dd2a",
+      "name": "루카 싱클레어",
+      "worldId": "world-1",
+      "characterId": "009f7201-63db-4511-a81c-45c92469f53f",
+      "description": "세상을 다 가진 천재 망나니 개발자, 지루하던 차에 당신을 발견하게 될지도 모릅니다",
+      "image": "images/feca6a3fb0789e2c2af5ce436c27ab854a59ada81b02ad67785809368d0d2ee0.webp",
+      "createdAt": "2026-12-05T08:03:23.444Z",
+      "updatedAt": "2026-12-05T08:03:23.444Z"
+    },
     {
       "released": false,
       "id": "d456aa24-8a4b-4f88-afac-56ec9b1ccc45",
@@ -65,5 +114,5 @@
       "updatedAt": "2026-12-05T07:49:09.535Z"
     }
   ],
-  "privateKey": "61ae1e3c-b165-4e83-8d9e-cb8ee663df75"
+  "privateKey": "bf5065bf-2251-44bc-8755-736856a920d6"
 }
