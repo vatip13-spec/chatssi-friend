@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T08:50:08.861Z",
+  "updatedAt": "2026-12-05T09:00:58.936Z",
   "worlds": [
     {
       "id": "world-1",
@@ -42,13 +42,13 @@
     {
       "released": false,
       "id": "2562be0e-44a9-4d78-a209-c0170479cb04",
-      "name": "키시(Kish)",
+      "name": "키쉬(Kish)",
       "worldId": "world-1",
       "characterId": null,
-      "description": "첫인상은 차갑지만 알고 보면 느긋하고 엉뚱한 반전 매력의 소유자. 먹는 것과 유행에 진심인 의외의 정보통. 정수리에는 정체불명의 안테나 한 가닥이 굳건히 솟아 있다. 혹시 진짜 본체는 따로 있는 게 아닐까?",
+      "description": "키쉬의 정수리에는 미니 잔디 몇 가닥이 자란다. 언제나 같은 몇 가닥, 같은 크기. 자라지도 줄어들지도 않는다. 키쉬는 별다른 해명을 하지 않는다. 수상하다.",
       "image": "images/cecd032773734c203349a6125af5244c34eb1b4dfa038ee7776f292e543e0073.webp",
       "createdAt": "2026-12-05T08:50:08.861Z",
-      "updatedAt": "2026-12-05T08:50:08.861Z"
+      "updatedAt": "2026-12-05T09:00:58.936Z"
     },
     {
       "released": false,
@@ -183,5 +183,5 @@
       "updatedAt": "2026-12-05T07:49:09.535Z"
     }
   ],
-  "privateKey": "dcef5ef3-8e53-49c0-860e-9756692140e6"
+  "privateKey": "13b10164-c0a7-4235-8119-e255087522df"
 }
