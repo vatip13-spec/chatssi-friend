@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T07:23:36.579Z",
+  "updatedAt": "2026-12-06T07:29:44.685Z",
   "worlds": [
     {
       "id": "world-1",
@@ -53,7 +53,7 @@
       "description": "버려진 동물들에게 새로운 가족을 찾아주는 다정한 동물 구조 활동가",
       "image": "images/6e009abff92ef0aced4e906e0064b9eed4f7b0c0b9ed15c236022e026b292345.webp",
       "createdAt": "2026-12-06T07:23:36.579Z",
-      "updatedAt": "2026-12-06T07:23:36.579Z"
+      "updatedAt": "2026-12-06T07:29:44.685Z"
     },
     {
       "released": false,
@@ -265,5 +265,5 @@
       "updatedAt": "2026-12-05T11:37:33.781Z"
     }
   ],
-  "privateKey": "2dbf220d-facd-40d3-aa08-ad13a4a8dcc7"
+  "privateKey": "df3d2bab-7454-402e-9035-af5ec904b054"
 }
