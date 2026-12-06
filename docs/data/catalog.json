@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T05:11:26.403Z",
+  "updatedAt": "2026-12-06T05:35:55.505Z",
   "worlds": [
     {
       "id": "world-1",
@@ -39,6 +39,17 @@
     }
   ],
   "personas": [
+    {
+      "released": false,
+      "id": "cd5d015f-54ba-491b-8e68-37c24e9a04ce",
+      "name": "니코 몬테라",
+      "worldId": "world-1",
+      "characterId": "009f7201-63db-4511-a81c-45c92469f53f",
+      "description": "타고난 재능과 화려한 외모를 겸비한 F1 슈퍼스타. 하지만 그의 연애관은...?",
+      "image": "images/e84910ca142050c89d4fdc1051573429ce13471ec100fcb9084c8e8672cae573.webp",
+      "createdAt": "2026-12-06T05:35:55.505Z",
+      "updatedAt": "2026-12-06T05:35:55.505Z"
+    },
     {
       "released": false,
       "id": "96268f66-e4a3-4c2f-a824-6185f6edd3ef",
@@ -227,5 +238,5 @@
       "updatedAt": "2026-12-05T11:37:33.781Z"
     }
   ],
-  "privateKey": "0dfa178b-0c90-4c2f-b340-97a9fa230936"
+  "privateKey": "42004f97-33a6-49f7-a205-41c3252be748"
 }
