@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T05:48:37.241Z",
+  "updatedAt": "2026-12-06T07:23:36.579Z",
   "worlds": [
     {
       "id": "world-1",
@@ -44,6 +44,17 @@
     }
   ],
   "personas": [
+    {
+      "released": false,
+      "id": "e29bac89-1799-4699-85b7-6386977e35ad",
+      "name": "메이지 엘리스",
+      "worldId": "world-1",
+      "characterId": "009f7201-63db-4511-a81c-45c92469f53f",
+      "description": "버려진 동물들에게 새로운 가족을 찾아주는 다정한 동물 구조 활동가",
+      "image": "images/6e009abff92ef0aced4e906e0064b9eed4f7b0c0b9ed15c236022e026b292345.webp",
+      "createdAt": "2026-12-06T07:23:36.579Z",
+      "updatedAt": "2026-12-06T07:23:36.579Z"
+    },
     {
       "released": false,
       "id": "402d4b62-2939-4543-9fa0-a0f3e2b71117",
@@ -254,5 +265,5 @@
       "updatedAt": "2026-12-05T11:37:33.781Z"
     }
   ],
-  "privateKey": "00d679dc-1ce7-41ed-933b-fabd45140b4e"
+  "privateKey": "2dbf220d-facd-40d3-aa08-ad13a4a8dcc7"
 }
