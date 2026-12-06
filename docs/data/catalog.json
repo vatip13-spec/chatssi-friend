@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T05:35:55.505Z",
+  "updatedAt": "2026-12-06T05:48:37.241Z",
   "worlds": [
     {
       "id": "world-1",
@@ -36,9 +36,25 @@
       "id": "17d81dea-0e75-4779-a0ee-924e79746854",
       "name": "콜오브듀티",
       "worldId": "world-1"
+    },
+    {
+      "id": "c4e5fa19-730c-42cf-85a4-60fb2b1068da",
+      "name": "로판",
+      "worldId": "8ffe84a8-62c9-4760-8c46-43f255e0be70"
     }
   ],
   "personas": [
+    {
+      "released": false,
+      "id": "402d4b62-2939-4543-9fa0-a0f3e2b71117",
+      "name": "셀레스틴",
+      "worldId": "8ffe84a8-62c9-4760-8c46-43f255e0be70",
+      "characterId": "c4e5fa19-730c-42cf-85a4-60fb2b1068da",
+      "description": "온 제국의 사랑을 받는 천진난만한 막내 황녀.",
+      "image": "images/c9bce0654af4174549b34cf383e3fa42bbdb66c3f7c4bf706997b4bfaa7fecfc.webp",
+      "createdAt": "2026-12-06T05:48:37.241Z",
+      "updatedAt": "2026-12-06T05:48:37.241Z"
+    },
     {
       "released": false,
       "id": "cd5d015f-54ba-491b-8e68-37c24e9a04ce",
@@ -238,5 +254,5 @@
       "updatedAt": "2026-12-05T11:37:33.781Z"
     }
   ],
-  "privateKey": "42004f97-33a6-49f7-a205-41c3252be748"
+  "privateKey": "00d679dc-1ce7-41ed-933b-fabd45140b4e"
 }
