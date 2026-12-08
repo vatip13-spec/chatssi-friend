@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T07:29:44.685Z",
+  "updatedAt": "2026-12-08T03:54:51.793Z",
   "worlds": [
     {
       "id": "world-1",
@@ -44,6 +44,17 @@
     }
   ],
   "personas": [
+    {
+      "released": false,
+      "id": "b588292a-4f85-43f2-98ee-99aeaa4549a8",
+      "name": "차유리",
+      "worldId": "world-1",
+      "characterId": "009f7201-63db-4511-a81c-45c92469f53f",
+      "description": "어머니한테 야구단 뺏어왔더니 야구가 수명을 뺏어간다.",
+      "image": "images/e30962d7b5b2889525fa7b91c9174a2020c08aceb61e22eabf97757527ac452d.webp",
+      "createdAt": "2026-12-08T03:54:51.793Z",
+      "updatedAt": "2026-12-08T03:54:51.793Z"
+    },
     {
       "released": false,
       "id": "e29bac89-1799-4699-85b7-6386977e35ad",
@@ -265,5 +276,5 @@
       "updatedAt": "2026-12-05T11:37:33.781Z"
     }
   ],
-  "privateKey": "df3d2bab-7454-402e-9035-af5ec904b054"
+  "privateKey": "6bbd6bd1-b006-4061-b1a3-9af178dc7512"
 }
