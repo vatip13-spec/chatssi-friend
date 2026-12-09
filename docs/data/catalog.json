@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T04:04:59.988Z",
+  "updatedAt": "2026-12-09T10:32:20.460Z",
   "worlds": [
     {
       "id": "world-1",
@@ -44,6 +44,17 @@
     }
   ],
   "personas": [
+    {
+      "released": false,
+      "id": "cc01ec03-27aa-4b18-97cc-ce702a5b4a3e",
+      "name": "카스피안 베일",
+      "worldId": "world-1",
+      "characterId": "936eb4c3-0074-442e-8969-d552c7b45eed",
+      "description": "연애 경력은 공란, 내조 경력은 이미 만렙.",
+      "image": "images/c56f68a620db6add670fbe642b5535756b93f8b26c73bb7c49b1ec11c46336c7.webp",
+      "createdAt": "2026-12-09T10:32:20.460Z",
+      "updatedAt": "2026-12-09T10:32:20.460Z"
+    },
     {
       "released": false,
       "id": "035151ac-e1d5-42f9-841c-c5adc3f62d6c",
@@ -287,5 +298,5 @@
       "updatedAt": "2026-12-05T11:37:33.781Z"
     }
   ],
-  "privateKey": "29f1b135-1fbc-4c92-a6b4-f535d49f8399"
+  "privateKey": "5112b371-c409-4fe2-a677-5aecae94ab4e"
 }
