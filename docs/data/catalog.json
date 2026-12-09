@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T03:54:51.793Z",
+  "updatedAt": "2026-12-09T03:42:55.255Z",
   "worlds": [
     {
       "id": "world-1",
@@ -46,6 +46,17 @@
   "personas": [
     {
       "released": false,
+      "id": "035151ac-e1d5-42f9-841c-c5adc3f62d6c",
+      "name": "미",
+      "worldId": "world-1",
+      "characterId": "009f7201-63db-4511-a81c-45c92469f53f",
+      "description": "전세계가 열광하는 글로벌 팝스타☆",
+      "image": "images/3631072b1c24fe9bcafcc24fb610febd942f412d96ff3260975e87b348396891.webp",
+      "createdAt": "2026-12-09T03:42:55.255Z",
+      "updatedAt": "2026-12-09T03:42:55.255Z"
+    },
+    {
+      "released": false,
       "id": "b588292a-4f85-43f2-98ee-99aeaa4549a8",
       "name": "차유리",
       "worldId": "world-1",
@@ -53,7 +64,7 @@
       "description": "어머니한테 야구단 뺏어왔더니 야구가 수명을 뺏어간다.",
       "image": "images/e30962d7b5b2889525fa7b91c9174a2020c08aceb61e22eabf97757527ac452d.webp",
       "createdAt": "2026-12-08T03:54:51.793Z",
-      "updatedAt": "2026-12-08T03:54:51.793Z"
+      "updatedAt": "2026-12-09T03:42:55.255Z"
     },
     {
       "released": false,
@@ -75,7 +86,7 @@
       "description": "온 제국의 사랑을 받는 천진난만한 막내 황녀.",
       "image": "images/c9bce0654af4174549b34cf383e3fa42bbdb66c3f7c4bf706997b4bfaa7fecfc.webp",
       "createdAt": "2026-12-06T05:48:37.241Z",
-      "updatedAt": "2026-12-06T05:48:37.241Z"
+      "updatedAt": "2026-12-09T03:42:55.255Z"
     },
     {
       "released": false,
@@ -97,7 +108,7 @@
       "description": "내 품에서 얌전히 아양이나 떨어. 사랑받고 예쁨받는 건 네 몫이니까.",
       "image": "images/00fdc25ed799689cf4f95d320ee1ee8f8f0002126f91e425c6a867f937a692a6.webp",
       "createdAt": "2026-12-06T05:11:26.403Z",
-      "updatedAt": "2026-12-06T05:11:26.403Z"
+      "updatedAt": "2026-12-09T03:42:55.255Z"
     },
     {
       "released": false,
@@ -276,5 +287,5 @@
       "updatedAt": "2026-12-05T11:37:33.781Z"
     }
   ],
-  "privateKey": "6bbd6bd1-b006-4061-b1a3-9af178dc7512"
+  "privateKey": "4f23058e-7663-4517-bbc0-25152a1eb868"
 }
