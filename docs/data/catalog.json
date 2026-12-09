@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T03:42:55.255Z",
+  "updatedAt": "2026-12-09T04:04:59.988Z",
   "worlds": [
     {
       "id": "world-1",
@@ -47,13 +47,13 @@
     {
       "released": false,
       "id": "035151ac-e1d5-42f9-841c-c5adc3f62d6c",
-      "name": "미",
+      "name": "미나",
       "worldId": "world-1",
       "characterId": "009f7201-63db-4511-a81c-45c92469f53f",
       "description": "전세계가 열광하는 글로벌 팝스타☆",
       "image": "images/3631072b1c24fe9bcafcc24fb610febd942f412d96ff3260975e87b348396891.webp",
       "createdAt": "2026-12-09T03:42:55.255Z",
-      "updatedAt": "2026-12-09T03:42:55.255Z"
+      "updatedAt": "2026-12-09T04:04:59.988Z"
     },
     {
       "released": false,
@@ -287,5 +287,5 @@
       "updatedAt": "2026-12-05T11:37:33.781Z"
     }
   ],
-  "privateKey": "4f23058e-7663-4517-bbc0-25152a1eb868"
+  "privateKey": "29f1b135-1fbc-4c92-a6b4-f535d49f8399"
 }
